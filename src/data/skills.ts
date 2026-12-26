@@ -12,11 +12,11 @@ export const techStack: TechGroup[] = [
   {heading: "Languages", items: ["JavaScript", "TypeScript", "HTML", "CSS"]},
   {
     heading: "Frontend",
-    items: ["React.js", "Redux Toolkit", "TanStack Query", "Tailwind CSS", "GSAP"],
+    items: ["React.js", "Redux Toolkit", "TanStack Query", "Tailwind CSS", ],
   },
   {
     heading: "Backend",
-    items: ["TypeScript", "Node.js", "Express.js", "MongoDB", "REST APIs", "JWT Auth", "Cloudinary"],
+    items: [  "Node.js", "Express.js", "MongoDB", "REST APIs", "JWT Auth", "Cloudinary","Socket.io"],
   },
   {heading: "Tools", items: ["Git", "GitHub", "NPM", "Postman", "Vercel", "Netlify"]},
 ];

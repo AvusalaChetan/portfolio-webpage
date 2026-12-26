@@ -1,11 +1,11 @@
 const Loading = () => {
   return (
     <div
-      className="flex min-h-[240px] w-full items-center justify-center"
+      className="flex min-h-60 w-full items-center justify-center"
       role="status"
       aria-live="polite"
     >
-      <div className="w-full max-w-[520px] border border-(--border) bg-(--card) p-5">
+      <div className="w-full max-w-130 border border-(--border) bg-(--card) p-5">
         <div className="mb-5 flex items-center gap-3">
           <span className="size-2 animate-pulse rounded-full bg-(--accent)" />
           <span className="text-sm font-medium tracking-wide text-(--muted)">

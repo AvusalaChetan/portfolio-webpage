@@ -3,11 +3,14 @@ import {type ReactNode} from "react";
 interface PropTypes {
   children: ReactNode;
   className?: string;
+  id?: string;
 }
 
-const Section = ({children, className = ""}: PropTypes) => {
+const Section = ({children, className = "", id}: PropTypes) => {
   return (
-    <section className={`${className}  mb-4 p-2 `}>{children}</section>
+    <section id={id} className={`${className}`}>
+      {children}
+    </section>
   );
 };
 

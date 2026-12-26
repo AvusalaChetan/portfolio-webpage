@@ -1,75 +1,68 @@
 import {useState} from "react";
-import {LuGithub, LuExternalLink} from "react-icons/lu";
-import {Tag} from "../secondry/Tag";
+import {LuExternalLink, LuGithub} from "react-icons/lu";
 import type {ProjectCardData} from "../../types";
+import {Tag} from "../secondry/Tag";
+import {Terminal} from "../../shared/ui/components/Icons";
 
 export const ProjectCard = ({project}: {project: ProjectCardData}) => {
   const {title, description, image, tech, liveUrl, githubUrl} = project;
   const [imgError, setImgError] = useState(false);
 
   return (
-    <article className="flex h-full w-full flex-col overflow-hidden border border-(--border) bg-(--card) transition-colors hover:border-(--muted)">
-      <div className="aspect-video w-full shrink-0 overflow-hidden border-b border-(--border) bg-(--bg)">
+    <article className="flex h-full flex-col gap-3 rounded-md border border-(--border) bg-(--card) p-4 transition-colors hover:border-(--muted)">
+      <div className="flex items-center gap-3">
         {image && !imgError ? (
           <img
             src={image}
-            alt={title}
+            alt=""
             loading="lazy"
             onError={() => setImgError(true)}
-            className="h-full w-full scale-105 object-cover"
+            className="size-10 shrink-0 rounded-md border border-(--border) object-cover"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-(--border) px-4 text-center">
-            <span className="text-2xl lg:text-3xl font-semibold tracking-wide text-(--text) capitalize">
-              {title}
-            </span>
-          </div>
+          <Terminal />
         )}
+        <div className="min-w-0">
+          <h3 className="truncate text-base font-semibold text-(--text)">
+            {title}
+          </h3>
+        </div>
+      </div>
+      <p className="text-sm leading-5 text-(--muted)">{description}</p>
+
+      <div className="flex flex-wrap gap-1.5">
+        {tech?.slice(0, 5).map((t) => (
+          <Tag key={t} text={t} />
+        ))}
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <div className="flex flex-col gap-1">
-          <h3 className="text-base font-semibold capitalize">{title}</h3>
-          <p className="line-clamp-2 text-xs text-(--muted)">{description}</p>
+      {(liveUrl || githubUrl) && (
+        <div className="mt-auto flex items-center gap-4 border-t border-(--border) pt-3 text-sm">
+          {liveUrl && (
+            <a
+              href={liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-(--muted) transition-colors hover:text-(--text)"
+            >
+              {liveUrl.includes("npmjs.com") ? "npm package" : "Live demo"}
+              <LuExternalLink className="size-3.5" />
+            </a>
+          )}
+          {githubUrl && (
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${title} GitHub repository`}
+              className="inline-flex items-center gap-1.5 text-(--muted) transition-colors hover:text-(--text)"
+            >
+              <LuGithub className="size-4" />
+              GitHub
+            </a>
+          )}
         </div>
-
-        <div className="flex flex-col gap-1.5">
-          <span className="text-xs font-semibold uppercase tracking-wider text-(--muted)">
-            Tech Stack
-          </span>
-          <div className="flex flex-wrap gap-1.5">
-            {tech?.map((t) => (
-              <Tag key={t} text={t} />
-            ))}
-          </div>
-        </div>
-
-        {(liveUrl || githubUrl) && (
-          <div className="mt-auto flex items-center gap-2 pt-2">
-            {liveUrl && (
-              <a
-                href={liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-8 items-center gap-1.5 border border-(--border) px-3 text-xs font-medium transition-colors hover:bg-(--border)"
-              >
-                Live <LuExternalLink className="size-3.5" />
-              </a>
-            )}
-            {githubUrl && (
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub repository"
-                className="inline-flex h-8 w-8 items-center justify-center border border-(--border) transition-colors hover:bg-(--border)"
-              >
-                <LuGithub className="size-4" />
-              </a>
-            )}
-          </div>
-        )}
-      </div>
+      )}
     </article>
   );
 };

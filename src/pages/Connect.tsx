@@ -3,9 +3,10 @@ import {
   LuFileText,
   LuGithub,
   LuLinkedin,
-  LuMail
+  LuMail,
 } from "react-icons/lu";
-import { MainHeading } from "../components/secondry/Heading";
+import Divider from "../components/secondry/Divider";
+import {MainHeading} from "../components/secondry/Heading";
 import Section from "../components/secondry/Section";
 
 const links = [
@@ -38,24 +39,28 @@ const links = [
 
 const Connect = () => {
   return (
-    <article className="mx-auto w-full max-w-175 px-1 py-2">
-      <Section>
-        <MainHeading text="Connect" />
-        <p className="text-(--muted) leading-7">
-          I'm open to internships and happy to talk about projects or open
-          source. Email is the fastest way to reach me.
-        </p>
+    <article className="w-full">
+      <Section className="px-5 py-6 lg:px-6">
+        <div className="max-w-3xl">
+          <MainHeading text="Connect" />
+          <p className="leading-7 text-(--muted)">
+            I'm open to internships and happy to talk about projects or open
+            source. Email is the fastest way to reach me.
+          </p>
+        </div>
       </Section>
 
-      <Section>
-        <ul className="flex flex-col gap-2">
+      <Divider />
+
+      <Section className="px-5 py-6 lg:px-6">
+        <ul className="flex max-w-3xl flex-col gap-2">
           {links.map(({label, value, href, icon: Icon}) => (
             <li key={label}>
               <a
                 href={href}
                 target={href.startsWith("mailto:") ? undefined : "_blank"}
                 rel="noreferrer"
-                className="group flex items-center gap-3 border border-(--border) px-3 py-3 transition-colors hover:bg-(--border)"
+                className="group flex items-center gap-3 rounded-md border border-(--border) bg-(--card) px-3 py-3 transition-colors hover:border-(--muted) hover:bg-(--accent-soft)"
               >
                 <Icon className="size-4 text-(--muted)" />
                 <span className="w-20 text-sm font-medium text-(--text)">
@@ -64,7 +69,7 @@ const Connect = () => {
                 <span className="flex-1 truncate text-sm text-(--muted)">
                   {value}
                 </span>
-                <LuExternalLink className="size-3.5 text-(--muted) transition-colors group-hover:text-(--accent)" />
+                <LuExternalLink className="size-3.5 text-(--muted) transition-colors group-hover:text-(--text)" />
               </a>
             </li>
           ))}

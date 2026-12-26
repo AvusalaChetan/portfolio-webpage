@@ -4,16 +4,16 @@ import TabContent from "../../components/main/TabContent";
 
 const MainLayout = () => {
   return (
-    <main className="layout min-h-screen w-full overflow-visible p-4 bg-(--bg) lg:h-screen lg:overflow-hidden">
-      <aside className="h-auto min-w-0 lg:h-full lg:min-h-0 bg-(--bg) ">
+    <main className="layout m-auto w-full max-w-7xl md:w-[92%] lg:w-[86%] xl:w-[80%]">
+      <aside className="sidebar min-w-0 border-b border-(--border) lg:border-b-0">
         <ProfileCard />
       </aside>
 
-      <section className="min-w-0 flex flex-col gap-2 lg:h-full lg:min-h-0">
-        <Navbar />
-        <div className="overflow-x-hidden border border-(--border) bg-(--bg) lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
-          <TabContent />
+      <section className="flex min-w-0 flex-col">
+        <div className="tabs">
+          <Navbar />
         </div>
+        <TabContent />
       </section>
     </main>
   );

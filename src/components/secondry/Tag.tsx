@@ -1,7 +1,14 @@
-export const Tag = ({text, className}: {text: string; className?: string}) => (
+import type { JSX } from "react/jsx-runtime";
+import { SkillIcon } from "./SkillIcon";
+
+type PropType = { text: string; className?: string; icon?: JSX.Element };
+
+export const Tag = ({ text, className = "", icon }: PropType) => (
   <span
-    className={` border border-dashed border-(--muted) rounded px-2 py-0.5 text-xs ${className} `}
+    className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm border border-solid 
+      border-(--tag-border) bg-(--card) px-2 py-1 font-mono text-xs leading-none text-(--text) ${className}`}
   >
-    {text}
+    {icon ?? <SkillIcon name={text} size={13} />}
+    <span>{text}</span>
   </span>
 );

@@ -1,12 +1,7 @@
-import {useContext, useEffect} from "react";
-import {AppStore} from "../context/AppContext";
+import {useContext} from "react";
+import {AppStore} from "../context/AppStore";
 
 export const useTheme = () => {
-  const {theme,setTheme} = useContext(AppStore)!;
- 
-  useEffect(() => {
-  document.documentElement.setAttribute("data-theme", theme);
-}, [theme]);
-
-  return {theme, setTheme}
+  const {theme, setTheme} = useContext(AppStore)!;
+  return {theme, setTheme};
 };

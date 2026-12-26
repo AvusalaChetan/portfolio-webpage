@@ -4,22 +4,22 @@ export const profileLinks = [
   { label: "Hyderabad, India", icon: LuMapPin },
   { label: "B.Tech ECE, MRITS (2027)", icon: LuGraduationCap },
   {
-    label: "linkedin.com/in/AvusalaChetan",
+    label: "LinkedIn",
     href: "https://www.linkedin.com/in/avusalachetan/",
     icon: LuLinkedin,
   },
   {
-    label: "github.com/AvusalaChetan",
+    label: "GitHub",
     href: "https://github.com/AvusalaChetan",
     icon: LuGithub,
   },
   {
-    label: "npm: express-jetstart",
+    label: "npm package",
     href: "https://www.npmjs.com/package/express-jetstart",
     icon: LuPackage,
   },
   {
-    label: "avusalachetan@gmail.com",
+    label: "Email",
     href: "mailto:avusalachetan@gmail.com",
     icon: LuMail,
   },
