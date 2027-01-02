@@ -7,6 +7,7 @@ import Projects from "../../pages/Projects";
 import Skills from "../../pages/Skills";
 import MainLayout from "../layouts/MainLayout";
 import Loading from "../../shared/ui/components/Loading";
+import OpenSource from "../../pages/OpenSource";
 
 const AskMe = lazy(() => import("../../pages/AskMe"));
 
@@ -28,6 +29,9 @@ const router = createBrowserRouter([
           </Suspense>
         ),
       },
+      {
+        path:"/open-source",element:<OpenSource/>
+      }
     ],
   },
 ]);

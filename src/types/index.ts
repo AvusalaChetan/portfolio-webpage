@@ -34,11 +34,13 @@ export interface Achievement {
   description: string;
   date?: string;
   link?: string;
+  techStack?:string[]
 }
 
 export interface AchievementGroup {
   heading: string;
   items: Achievement[];
+ 
 }
 
 export interface TechGroup {

@@ -10,7 +10,7 @@ const Navbar = () => {
     {title: "about", to: "/about"},
     {title: "skills", to: "/skills"},
     {title: "projects", to: "/projects"},
-    // {title: "open source", to: "/open-source"},
+    {title: "open source", to: "/open-source"},
     {title: "connect", to: "/connect"},
     {title: "ask me", to: "/ai"},
   ];
